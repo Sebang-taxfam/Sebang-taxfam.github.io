@@ -1,0 +1,56 @@
+/* 공통 헤더 · 드롭다운 메뉴 (모든 페이지 공용) */
+.site-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e4e5ee}
+.site-header .bar{max-width:1160px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.site-header .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#0f1f5c;white-space:nowrap;text-decoration:none}
+.site-header .logo img{height:40px;width:auto;display:block}
+.gnb{display:flex;gap:6px;height:100%}
+.gnb > li{list-style:none;position:relative;display:flex;align-items:center}
+.gnb > li > a{display:flex;align-items:center;gap:4px;height:100%;padding:0 14px;font-weight:700;font-size:15px;color:#1b1d2a;text-decoration:none;white-space:nowrap}
+.gnb > li > a::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.5;margin-left:2px}
+.gnb > li:hover > a,.gnb > li:focus-within > a{color:#8a6d3b}
+.gnb .sub{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);min-width:220px;background:#fff;border:1px solid #e6e1d7;border-radius:4px;box-shadow:0 12px 28px rgba(10,20,48,.12);padding:8px;opacity:0;visibility:hidden;transition:.15s}
+.gnb > li:hover .sub,.gnb > li:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.gnb .sub a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:2px;font-size:15px;font-weight:600;color:#1b1d2a;text-decoration:none;white-space:nowrap}
+.gnb .sub a:hover{background:#f6f2ea;color:#0f1f5c}
+.gnb .sub a[aria-current="page"]{background:#f6f2ea;color:#8a6d3b}
+.new{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#8a6d3b;color:#fff;font-size:10px;font-weight:800}
+.hd-cta{display:flex;gap:8px;align-items:center}
+.hd-cta .tel{font-weight:800;color:#0f1f5c;font-size:16px;white-space:nowrap;text-decoration:none;margin-right:4px}
+.hd-cta .btn{height:42px;padding:0 18px;font-size:14px;border-radius:2px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;white-space:nowrap}
+.hd-cta .b-ghost{border:1px solid rgba(15,31,92,.35);color:#0f1f5c;background:#fff}
+.hd-cta .b-ghost:hover{border-color:#a8874f;color:#8a6d3b}
+.hd-cta .b-main{background:#0f1f5c;color:#fff}
+.hd-cta .b-main:hover{background:#1c3378}
+.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;border-radius:10px;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:#0f1f5c;border-radius:2px;position:relative;content:""}
+.burger span::before{position:absolute;top:-7px}
+.burger span::after{position:absolute;top:7px}
+
+/* 모바일 메뉴 */
+.drawer{position:fixed;inset:0;z-index:90;background:rgba(8,16,50,.45);opacity:0;visibility:hidden;transition:.2s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(86vw,360px);background:#fff;padding:20px 20px 40px;overflow-y:auto;transform:translateX(100%);transition:.25s}
+.drawer.open .panel{transform:none}
+.drawer .close{float:right;width:40px;height:40px;border:0;background:#f6f2ea;border-radius:2px;font-size:20px;cursor:pointer}
+.drawer h4{font-size:13px;color:#8a6d3b;margin:26px 0 6px;font-weight:800;clear:both}
+.drawer a{display:block;padding:11px 4px;font-size:16px;font-weight:600;color:#1b1d2a;text-decoration:none;border-bottom:1px solid #f0f0f5}
+.drawer .d-cta{display:grid;gap:8px;margin-top:26px}
+.drawer .d-cta a{border:0;text-align:center;border-radius:2px;padding:14px;font-weight:800}
+
+@media (max-width:1100px){.hd-cta .tel{display:none}}
+@media (max-width:960px){
+  .gnb,.hd-cta .b-ghost{display:none}
+  .burger{display:inline-flex}
+}
+@media (max-width:640px){
+  .site-header .bar{padding:0 12px 0 16px;height:64px}
+  .site-header .logo img{height:34px}
+  .hd-cta .btn{height:38px;padding:0 14px}
+}
+
+/* 하단 (모든 페이지 공용) */
+footer.sb-foot.sb-foot{background:#0a1430;border-top:1px solid rgba(201,171,116,.25) !important;color:rgba(255,255,255,.72);border:0;padding:48px 0 56px;font-size:14px;line-height:1.7}
+footer.sb-foot .f-logo{display:inline-block;margin-bottom:20px}
+footer.sb-foot .f-logo img{height:52px;width:auto;display:block}
+footer.sb-foot .f-slogan{color:#fff;font-size:17px;font-weight:700;margin-bottom:12px}
+.dotted{text-emphasis:filled dot;text-emphasis-position:over right;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:over}

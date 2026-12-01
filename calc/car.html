@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무용 승용차 계산기 | 세무법인 세방</title>
+<meta name="description" content="법인 업무용 승용차의 감가상각비·리스료·렌트료와 유지비 중 비용으로 인정되는 금액, 800만원 한도 초과 이월액, 운행기록 미작성 시 1,500만원 한도를 계산합니다.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../images/web/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../images/web/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세무법인 세방">
+<meta property="og:title" content="업무용 승용차 계산기 | 세무법인 세방">
+<meta property="og:description" content="법인 업무용 승용차의 감가상각비·리스료·렌트료와 유지비 중 비용으로 인정되는 금액, 800만원 한도 초과 이월액, 운행기록 미작성 시 1,500만원 한도를 계산합니다.">
+<meta property="og:image" content="../images/web/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/nav.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
+<link rel="stylesheet" href="calc.css?v=6">
+</head>
+<body>
+<div id="site-header" data-base="../"></div>
+<script src="../assets/nav.js?v=10"></script>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="../index.html">홈</a> › <a href="../index.html#calc">사업용 계산기</a> › 업무용 승용차 계산기</p>
+      <nav class="switch" id="switch" aria-label="계산기 선택"></nav>
+      <span class="stamp">2026년 11월 기준 세법</span>
+      <h1>회사 차, 비용으로 얼마나 인정될까요</h1>
+      <p class="lead">차를 사거나 리스·렌트한 비용과 1년 유지비를 넣으면 올해 비용으로 인정되는 금액, 다음 해로 넘어가는 금액, 인정되지 않는 금액을 나눠 보여 드립니다.</p>
+      <p class="disclaimer"><b>약식 계산기 안내</b> 이 계산기는 세금을 간단히 가늠해 보기 위해 주요 항목만 반영한 <b>약식 계산기</b>입니다. 실제 세액은 개별 사정에 따라 달라지므로, 정확한 계산과 신고는 반드시 세무 전문가와 상담한 뒤 진행하세요.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <div class="step-t"><span class="no">1</span>차량 이용 방식</div>
+          <div class="seg" id="way">
+            <button type="button" data-v="buy" aria-selected="true">구매<small>5년 정액 상각</small></button>
+            <button type="button" data-v="lease" aria-selected="false">리스<small>금융·운용리스</small></button>
+            <button type="button" data-v="rent" aria-selected="false">장기렌트<small>임차료의 70%</small></button>
+          </div>
+        </div>
+        <div id="buyBox">
+          <div class="step-t"><span class="no">2</span>차량 취득가액<small>부가세 포함 (승용차는 매입세액 불공제)</small></div>
+          <div class="field"><input id="price" inputmode="numeric" autocomplete="off" value="60,000,000"><span class="unit">원</span></div>
+          <div class="quick" data-for="price"><button type="button" data-v="40000000">4천만원</button><button type="button" data-v="60000000">6천만원</button><button type="button" data-v="80000000">8천만원</button><button type="button" data-v="120000000">1억2천만원</button></div>
+        </div>
+        <div id="leaseBox" hidden>
+          <div class="step-t"><span class="no">2</span>1년 리스료·렌트료</div>
+          <div class="field"><input id="lease" inputmode="numeric" autocomplete="off" value="12,000,000"><span class="unit">원</span></div>
+          <p class="hint" id="leaseHint"></p>
+        </div>
+        <div>
+          <div class="step-t"><span class="no">3</span>1년 유지비<small>유류비·보험료·수리비·자동차세·통행료</small></div>
+          <div class="field sm"><input id="keep" inputmode="numeric" autocomplete="off" value="6,000,000"><span class="unit">원</span></div>
+          <p class="hint" id="keepHint"></p>
+        </div>
+        <div class="exempt">
+          <div class="opts">
+            <label class="toggle" for="ins">
+              <input type="checkbox" id="ins" checked>
+              <span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+              <span><b>업무전용자동차보험 가입</b><span class="s">임직원만 운전하는 보험. 없으면 비용 전액 불인정</span></span>
+            </label>
+            <label class="toggle" for="log">
+              <input type="checkbox" id="log">
+              <span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+              <span><b>운행기록부 작성</b><span class="s">없으면 연 1,500만원까지만 인정</span></span>
+            </label>
+            <label class="toggle" for="small">
+              <input type="checkbox" id="small">
+              <span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+              <span><b>부동산임대업 위주 소규모 법인</b><span class="s">한도가 절반 (1,500만→500만, 800만→400만)</span></span>
+            </label>
+          </div>
+        </div>
+        <div id="ratioBox" hidden>
+          <label class="lb" for="ratio">운행기록상 업무사용비율</label>
+          <div class="field sm"><input id="ratio" inputmode="numeric" autocomplete="off" value="90"><span class="unit">%</span></div>
+          <p class="hint">총 주행거리 중 출장·거래처 방문 등 업무로 달린 거리의 비율 (출퇴근 포함)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" aria-label="계산 결과">
+    <div class="wrap">
+      <div class="sheet" aria-live="polite">
+        <div class="sheet-head" id="answer"></div>
+        <div class="figs">
+          <div class="fig"><span class="k">1년 차량 관련비용</span><span class="v" id="k-total"></span><span class="s" id="k-total-s"></span></div>
+          <div class="fig"><span class="k">다음 해로 넘어가는 금액</span><span class="v" id="k-carry"></span><span class="s">감가상각비 800만원 초과분</span></div>
+          <div class="fig"><span class="k">비용 불인정</span><span class="v" id="k-no"></span><span class="s">업무 외 사용분 (대표자 상여 등 처리)</span></div>
+        </div>
+        <div class="bar" id="bar" role="img"></div>
+        <div class="legend">
+          <span style="--c:var(--door)">올해 비용 인정</span>
+          <span style="--c:#c9cde3">다음 해 이월</span>
+          <span style="--c:var(--gray)">불인정</span>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+      <div class="warn" id="warn" hidden></div>
+      <div class="saving" id="saving"></div>
+      <p class="assume">계산 기준: 법인세법 제27조의2, 같은 법 시행령 제50조의2(2026년 시행). 1년 내내 보유·임차한 법인 기준이며, 개인사업자(복식부기의무자)도 소득세법 제33조의2로 비슷하게 적용됩니다. 처분손실 한도, 연도 중 취득·처분은 반영하지 않았습니다.</p>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2>업무용 승용차 비용 인정 기준</h2>
+      <div class="rates tbl-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>일반 법인</th><th>소규모 임대법인</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><b>업무전용자동차보험</b></td><td>필수</td><td>필수</td><td class="when">미가입 시 관련비용 전액 불인정 (시행령 제50조의2 ④)</td></tr>
+            <tr><td><b>운행기록 미작성 시 인정 한도</b></td><td>1,500만원</td><td>500만원</td><td class="when">관련비용 합계 기준 (시행령 제50조의2 ⑦·⑮)</td></tr>
+            <tr><td><b>감가상각비 연 한도</b></td><td>800만원</td><td>400만원</td><td class="when">초과분은 다음 해로 이월해 비용 처리 (시행령 제50조의2 ⑩·⑪)</td></tr>
+            <tr><td><b>상각 방법</b></td><td colspan="2">정액법 5년</td><td class="when">시행령 제50조의2 ③</td></tr>
+            <tr><td><b>렌트 감가상각비 상당액</b></td><td colspan="2">임차료의 70%</td><td class="when">리스는 임차료에서 보험료·자동차세·수선유지비를 뺀 금액 (시행규칙 제27조의2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>계산 결과를 보실 때</h2>
+      <ul class="notes">
+        <li>2024년부터 법인 명의로 산 <b>8천만원 이상 승용차</b>는 연두색 전용 번호판을 달아야 하며, 달지 않으면 비용이 전혀 인정되지 않습니다.</li>
+        <li>경차, 9인승 이상 승합차, 화물차는 업무용 승용차 규제 대상이 아니라 이 한도가 적용되지 않습니다.</li>
+        <li>운행기록부가 있으면 1,500만원을 넘는 비용도 업무사용비율만큼 인정받을 수 있습니다.</li>
+        <li><b>리스·렌트는 계약서의 리스료 스케줄표</b>(원금·이자·보험료·자동차세 구분)와 운행기록 작성 방식에 따라 비용 인정액이 크게 달라집니다. 정확한 금액은 계약서를 가지고 세무사와 상담한 뒤 신고하세요.</li>
+        <li>업무 외 사용분은 비용이 안 될 뿐 아니라 사용자(대표 등)의 상여로 처리되어 근로소득세가 생길 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <div class="wrap">
+    <p class="disclaimer sm">위 결과는 약식 계산 결과로 참고용입니다. 신고·납부 전에는 세무 전문가와 상담해 정확한 금액을 확인하세요.</p>
+    <div class="cta">
+      <h3>차를 바꾸기 전에 세방과 구매·리스·렌트를 비교하세요</h3>
+      <p>계산 결과를 들고 오시면 실제 신고 기준으로 다시 확인해 드립니다.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="../index.html#consult">상담 예약하기</a>
+        <a class="btn btn-line" href="tel:032-813-6102">☎ 032-813-6102</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="calc-foot sb-foot">
+  <div class="wrap">
+    <a class="f-logo" href="../index.html"><img src="../images/web/logo-h-white.png" width="1042" height="345" alt="SEBANG 세무법인 세방"></a><p class="f-slogan"><span class="dotted">세</span>금 문제 한<span class="dotted">방</span>에 해결!</p>
+    세무법인 세방 · 인천 남동구 인하로 545 인텍스빌딩 3층 311~313호 · TEL 032-813-6102 · FAX 032-813-6105 · sebangtax01@daum.net
+    <p class="fine">이 계산 결과는 참고용이며 실제 신고·고지 금액과 다를 수 있습니다.</p>
+  </div>
+</footer>
+<script src="common.js"></script>
+<script>
+(() => {
+  const { won, parse, money, seg } = SB;
+  const $ = id => document.getElementById(id);
+  const way = seg($('way'), () => update());
+
+  function update() {
+    const w = way(), small = $('small').checked;
+    const LIMIT = small ? 5e6 : 1.5e7, DEP = small ? 4e6 : 8e6;
+    $('buyBox').hidden = w !== 'buy'; $('leaseBox').hidden = w === 'buy';
+    $('leaseHint').textContent = w === 'rent' ? '장기렌트는 임차료의 70%를 감가상각비로 봅니다.' : '보험료·자동차세·수선유지비가 빠진 리스료를 넣어 주세요. 전액 감가상각비 상당액으로 봅니다.';
+    $('ratioBox').hidden = !$('log').checked;
+    $('keepHint').textContent = w === 'buy' ? '차량 구입 후 1년 동안 실제로 쓴 유지비를 넣어 주세요.'
+      : (w === 'rent' ? '렌트료' : '리스료') + '에 보험료·자동차세·정비비가 포함되어 있다면 여기서는 빼고 넣어 주세요.';
+
+    const price = parse($('price').value), lease = parse($('lease').value), keep = parse($('keep').value);
+    const dep = w === 'buy' ? Math.floor(price / 5) : w === 'rent' ? Math.floor(lease * 0.7) : lease;
+    const total = (w === 'buy' ? dep : lease) + keep;
+    let ratio;
+    if (!$('ins').checked) ratio = 0;
+    else if ($('log').checked) ratio = Math.min(100, parse($('ratio').value)) / 100;
+    else ratio = total > 0 ? Math.min(1, LIMIT / total) : 1;
+    const biz = Math.floor(total * ratio);
+    const bizDep = Math.floor(dep * ratio);
+    const carry = Math.max(0, bizDep - DEP);
+    const ok = biz - carry, no = total - biz;
+
+    $('answer').innerHTML = `<span class="k">올해 비용으로 인정되는 금액</span><span class="v">${won(ok)}원</span>
+      <span class="s">업무사용비율 ${(ratio * 100).toFixed(1)}% · ${!$('ins').checked ? '업무전용보험 미가입' : $('log').checked ? '운행기록 기준' : '운행기록 없음 (' + won(LIMIT) + '원 한도)'}</span>`;
+    $('k-total').textContent = won(total) + '원';
+    $('k-total-s').textContent = w === 'buy' ? '감가상각비 + 유지비' : (w === 'rent' ? '렌트료' : '리스료') + ' + 유지비';
+    $('k-carry').textContent = won(carry) + '원';
+    $('k-no').textContent = won(no) + '원';
+    const T = total || 1;
+    $('bar').innerHTML = [[ok, 'var(--door)'], [carry, '#c9cde3'], [no, 'var(--gray)']].map(([v, c]) => `<i style="width:${(v / T * 100).toFixed(2)}%;background:${c}"></i>`).join('');
+    const row = (a, b, c = '') => `<tr class="${c}"><td>${a}</td><td>${b}</td></tr>`;
+    $('rows').innerHTML =
+      (w === 'buy' ? row('감가상각비 <small>취득가액 ÷ 5년</small>', won(dep) + '원')
+                   : row(`${w === 'rent' ? '렌트료' : '리스료'} <small>감가상각비 상당액 ${won(dep)}원</small>`, won(lease) + '원')) +
+      row('유지비', won(keep) + '원') +
+      row('업무용승용차 관련비용', won(total) + '원', 'sub') +
+      row(`× 업무사용비율 <small>${(ratio * 100).toFixed(1)}%</small>`, won(biz) + '원') +
+      row(`− 감가상각비 한도 초과 이월 <small>업무분 감가상각비 ${won(bizDep)}원 − ${won(DEP)}원</small>`, won(carry) + '원') +
+      row('올해 비용 인정', won(ok) + '원', 'hl') +
+      row('비용 불인정 (업무 외 사용)', won(no) + '원');
+
+    const warn = [];
+    if (!$('ins').checked) warn.push('업무전용자동차보험에 가입하지 않으면 차량 관련비용이 한 푼도 비용으로 인정되지 않습니다.');
+    if (w === 'buy' && price >= 8e7) warn.push('취득가 8천만원 이상 법인차는 연두색 번호판을 달아야 비용으로 인정됩니다.');
+    $('warn').hidden = !warn.length; $('warn').innerHTML = warn.join('<br>');
+    let tip;
+    const withLog = Math.floor(total * 0.9), carry2 = Math.max(0, Math.floor(dep * 0.9) - DEP);
+    if (!$('log').checked && $('ins').checked && total > LIMIT && withLog - carry2 > ok) {
+      tip =`운행기록부를 쓰고 업무사용비율이 90%라면 올해 비용이 <b>${won(withLog - carry2 - ok)}원 더</b> 인정됩니다.`;
+    } else if (carry > 0) tip = `감가상각비 한도를 넘은 <b>${won(carry)}원</b>은 사라지지 않고 다음 해부터 800만원에 못 미치는 만큼씩 비용으로 처리됩니다.`;
+    else tip = `현재 조건에서는 한도 안에서 대부분 비용으로 인정됩니다. 운행기록과 보험 조건을 매년 유지하세요.`;
+    $('saving').innerHTML = tip;
+  }
+
+  ['price', 'lease', 'keep', 'ratio'].forEach(id => money($(id), update));
+  ['ins', 'log', 'small'].forEach(id => $(id).addEventListener('change', update));
+  document.querySelector('[data-for="price"]').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('price').value = won(+b.dataset.v); update(); } });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1dfb6"/><stop offset=".5" stop-color="#c9ab74"/><stop offset="1" stop-color="#7d6438"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13234f"/><stop offset="1" stop-color="#08112a"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6ecd8"/><stop offset="1" stop-color="#c9ab74"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#f1dfb6" stop-opacity=".38"/><stop offset="1" stop-color="#f1dfb6" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><path d="M320 122l172 99v198l-172 99-172-99V221z"/></clipPath>
+  </defs>
+  <path d="M320 26l255 147v294L320 614 65 467V173z" stroke="#c9ab74" stroke-opacity=".35"/>
+  <path d="M320 78l210 121v242L320 562 110 441V199z" fill="url(#e)"/>
+  <path d="M320 122l172 99v198l-172 99-172-99V221z" fill="url(#f)"/>
+  <g clip-path="url(#c)"><path d="M262 268l62-38 190 300-252-60z" fill="url(#b)"/></g>
+  <path d="M240 262l70-38-42 60v178l-28-17z" fill="url(#d)"/>
+</svg>

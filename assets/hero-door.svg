@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cfe3fb"/><stop offset=".45" stop-color="#5f9be0"/><stop offset="1" stop-color="#244f9e"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c3b86"/><stop offset="1" stop-color="#0a1740"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd08a"/><stop offset=".5" stop-color="#c48a55"/><stop offset="1" stop-color="#31467f"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#ffd9a0" stop-opacity=".75"/><stop offset=".6" stop-color="#8fc0f5" stop-opacity=".22"/><stop offset="1" stop-color="#8fc0f5" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#5f9be0" stop-opacity=".45"/><stop offset="1" stop-color="#5f9be0" stop-opacity="0"/></radialGradient>
+    <clipPath id="in"><path d="M320 122l172 99v198l-172 99-172-99V221z"/></clipPath>
+  </defs>
+  <style>
+    @keyframes breathe{50%{opacity:.6}}
+    @keyframes drift{50%{transform:translateY(-8px)}}
+    .b{animation:breathe 6s ease-in-out infinite}
+    .d{animation:drift 8s ease-in-out infinite}
+    @media (prefers-reduced-motion:reduce){.b,.d{animation:none}}
+  </style>
+  <circle cx="320" cy="320" r="310" fill="url(#glow)"/>
+  <g stroke="#8fc0f5">
+    <path d="M320 12l267 154v308L320 628 53 474V166z" stroke-opacity=".16"/>
+    <path d="M320 40l242 140v280L320 600 78 460V180z" stroke-opacity=".26"/>
+  </g>
+  <path d="M320 78l210 121v242L320 562 110 441V199z" fill="url(#edge)"/>
+  <path d="M320 122l172 99v198l-172 99-172-99V221z" fill="url(#face)"/>
+  <g clip-path="url(#in)">
+    <path class="b" d="M262 268l62-38 190 300-252-60z" fill="url(#beam)"/>
+    <g stroke="#8fc0f5" stroke-opacity=".28">
+      <path d="M148 419l172-99 172 99M148 386l172-99 172 99M148 452l172-99 172 99M148 485l172-99 172 99M320 122v198"/>
+    </g>
+    <g fill="#8fc0f5">
+      <path d="M352 424h22v-30h-22z" fill-opacity=".45"/><path d="M384 424h22v-54h-22z" fill-opacity=".6"/><path d="M416 424h22v-84h-22z" fill-opacity=".8"/>
+    </g>
+  </g>
+  <path d="M240 262l70-38-42 60v178l-28-17z" fill="url(#leaf)"/>
+  <circle cx="282" cy="362" r="5" fill="#ffd9a0"/>
+  <g class="d" fill="#cfe3fb"><circle cx="587" cy="166" r="4"/><circle cx="53" cy="474" r="4"/><circle cx="562" cy="460" r="3"/><circle cx="320" cy="12" r="3"/></g>
+</svg>
