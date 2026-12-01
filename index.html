@@ -221,8 +221,16 @@ details p{color:var(--muted);margin-top:12px}
 
 /* location */
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:stretch}
-.map{position:relative;border-radius:20px;overflow:hidden;background:#e6f0fa;min-height:340px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
-.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.map{position:relative;border-radius:20px;overflow:hidden;background:#e6f0fa;min-height:340px}
+.map-photo{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.map-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 네이버 지도(LINKS.naverMapKey가 있을 때만): 지도가 뜨면 사진은 숨김 */
+.map.on .map-photo{display:none}
+.nmap{position:absolute!important;top:0;left:0;width:100%;height:100%}  /* 네이버가 position:relative를 넣어 높이가 0이 되는 것 막기 */
+.nmap img{max-width:none}
+.map-open{position:absolute;left:12px;top:12px;z-index:5;height:40px;padding:0 14px;font-size:14px}
+.nm-pin{position:relative;transform:translate(-50%,-100%);margin-top:-9px;padding:8px 12px;background:#0a1430;color:#f3ede2;border:1px solid #c9ab74;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 6px 16px rgba(10,20,48,.3)}
+.nm-pin::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:inherit;border:solid #c9ab74;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
 .info dl{display:grid;grid-template-columns:92px 1fr;gap:16px 10px;font-size:16px}
 .info dt{font-weight:700;color:var(--navy)}
 .info dd small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
@@ -865,17 +873,20 @@ summary::after{color:var(--gold)}
     <span class="eyebrow">오시는 길</span>
     <h2>세무법인 세방 인천 구월 본점</h2>
     <div class="loc-grid">
-      <a class="map" href="https://map.naver.com/p/entry/place/1077956070" target="_blank" rel="noopener">
-        <img src="images/web/office-main.jpg" alt="세무법인 세방 사무실">
-        <span class="btn btn-naver" style="position:relative">📍 네이버 지도에서 위치 보기</span>
-      </a>
+      <!-- 네이버 지도 키(LINKS.naverMapKey)가 있으면 아래 사진 대신 지도가 나옵니다 -->
+      <div class="map" id="loc-map">
+        <a class="map-photo" href="https://map.naver.com/p/entry/place/1077956070" target="_blank" rel="noopener">
+          <img src="images/web/office-main.jpg" alt="세무법인 세방 사무실">
+          <span class="btn btn-naver" style="position:relative">📍 네이버 지도에서 위치 보기</span>
+        </a>
+      </div>
       <div class="info">
         <dl>
           <dt>주소</dt><dd>인천 남동구 인하로 545 인텍스빌딩 3층 311~313호<small>남동세무서·스타벅스 인천구월아시아드점 건너편</small></dd>
           <dt>전화</dt><dd><a href="tel:032-813-6102">032-813-6102</a></dd>
           <dt>상담시간</dt><dd>평일 09:00 – 18:00<small>8월~12월 09:00 – 17:00 · 점심 12:30 – 13:30 · 토·일 휴무</small></dd>
           <dt>주차</dt><dd>건물 지하주차장 무료</dd>
-          <dt>대중교통</dt><dd>버스 남동세무서(39888) 도보 2분<small>성리초등학교(39200) 도보 3분 · 인천1호선 인천터미널역 2번 출구 도보 14분</small></dd>
+          <dt>대중교통</dt><dd>인천 롯데백화점 도보 10분<br>인천터미널역 도보 14분</dd>
         </dl>
         <div class="btns">
           <a class="btn btn-naver" href="https://map.naver.com/p/entry/place/1077956070" target="_blank" rel="noopener">네이버 지도·길찾기</a>
@@ -998,7 +1009,12 @@ const LINKS = {
     audit:    "https://m.booking.naver.com/booking/6/bizes/778146/items/4902907"   // 세무조사 상담 예약
   },
   // 상품별 주소가 없을 때 쓰는 네이버 플레이스 예약 탭
-  bookFallback: "https://m.place.naver.com/place/1077956070/booking"
+  bookFallback: "https://m.place.naver.com/place/1077956070/booking",
+  // 오시는 길 지도: 네이버 클라우드 Maps의 Client ID (등록 방법: _setup/네이버지도_설정방법.md)
+  // 비워 두거나 키가 맞지 않으면 사무실 사진이 대신 나옵니다
+  naverMapKey: "7gort95vu9",  // 앱 이름 sebang-homepage (2026-12-01 등록)
+  office: [37.4431873, 126.7076498],  // 지도에 표시할 사무실 위치 (위도, 경도) — 네이버 주소 검색 「인하로 545」 결과
+  place: "https://map.naver.com/p/entry/place/1077956070"  // 지도 버튼을 누르면 열리는 네이버 지도
 };
 /* ================================================== */
 
@@ -1027,6 +1043,51 @@ const LINKS = {
 document.querySelectorAll('[data-book]').forEach(el => {
   el.href = LINKS.book[el.dataset.book] || LINKS.bookFallback;
 });
+
+/* 오시는 길 네이버 지도: 그 부분 가까이 스크롤했을 때만 불러옴(무료 이용량 아끼기) */
+(function(){
+  const box = document.getElementById('loc-map');
+  if (!box || !LINKS.naverMapKey) return;
+  const backToPhoto = () => {
+    box.querySelectorAll('.nmap, .map-open').forEach(el => el.remove());
+    box.classList.remove('on');
+  };
+  window.navermap_authFailure = backToPhoto;  // 키가 틀리거나 이 주소가 등록되지 않았을 때
+  const initLocMap = () => {
+    const pos = new naver.maps.LatLng(LINKS.office[0], LINKS.office[1]);
+    const el = document.createElement('div'); el.className = 'nmap'; box.prepend(el);
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const map = new naver.maps.Map(el, {
+      center: pos, zoom: 16,
+      scrollWheel: false,   // 마우스 휠로 페이지를 내릴 때 지도가 확대되지 않게
+      draggable: !touch,    // 휴대폰에서 손가락으로 페이지를 내릴 때 지도가 끌려가지 않게
+      zoomControl: true,
+      zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT, style: naver.maps.ZoomControlStyle.SMALL }
+    });
+    new naver.maps.Marker({
+      position: pos, map, title: '세무법인 세방',
+      icon: { content: '<div class="nm-pin">세무법인 세방</div>', anchor: new naver.maps.Point(0, 0) }
+    });
+    const a = document.createElement('a');
+    a.className = 'btn btn-naver map-open'; a.href = LINKS.place; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = '네이버 지도에서 크게 보기';
+    box.appendChild(a);
+    box.classList.add('on');
+  };
+  const load = () => {
+    const s = document.createElement('script');
+    s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(LINKS.naverMapKey);
+    // callback= 방식은 naver 전역이 생기기 전에 불려서, 스크립트가 다 실행된 뒤(onload)에 지도를 만듦
+    s.onload = () => (window.naver && naver.maps && naver.maps.Map) ? initLocMap() : backToPhoto();
+    s.onerror = backToPhoto;
+    document.head.appendChild(s);
+  };
+  if (!('IntersectionObserver' in window)) return load();
+  const io = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); }
+  }, { rootMargin: '600px 0px' });
+  io.observe(box);
+})();
 
 /* 지금 상담 가능 여부 (8~12월 17시, 그 외 18시 마감) */
 (function(){
