@@ -16,29 +16,27 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/nav.css?v=6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
-<link rel="stylesheet" href="calc.css?v=6">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="calc.css?v=9">
 </head>
 <body>
 <div id="site-header" data-base="../"></div>
-<script src="../assets/nav.js?v=10"></script>
+<script src="../assets/nav.js?v=11"></script>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="../index.html">홈</a> › <a href="../index.html#calc">사업용 계산기</a> › 간이·일반과세 비교</p>
+      <p class="crumb"><a href="../index.html">홈</a><i>/</i><a href="../index.html#calc">사업용 계산기</a><i>/</i>간이·일반과세 비교</p>
       <nav class="switch" id="switch" aria-label="계산기 선택"></nav>
-      <span class="stamp">2026년 11월 기준 세법</span>
       <h1>창업할 때 간이과세? 일반과세?</h1>
       <p class="lead">업종과 1년 예상 매출·매입을 넣으면 두 경우의 부가가치세를 나란히 비교해 드립니다. 사업자등록 전에 먼저 확인해 보세요.</p>
+      <p class="stamp">2026년 11월 기준 세법</p>
       <p class="disclaimer"><b>약식 계산기 안내</b> 이 계산기는 세금을 간단히 가늠해 보기 위해 주요 항목만 반영한 <b>약식 계산기</b>입니다. 실제 세액은 개별 사정에 따라 달라지므로, 정확한 계산과 신고는 반드시 세무 전문가와 상담한 뒤 진행하세요.</p>
     </div>
   </section>
-  <section>
+  <section class="calc">
     <div class="wrap">
       <div class="card">
         <div>
@@ -69,11 +67,7 @@
           <p class="hint">카드·현금영수증 매출은 1.3% 세액공제(연 1천만원 한도, 2026년까지)를 받습니다.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="result" aria-label="계산 결과">
-    <div class="wrap">
+      <div class="result" role="region" aria-label="계산 결과">
       <div class="sheet" aria-live="polite">
         <div class="sheet-head" id="answer"></div>
         <div class="compare" id="cmp"></div>
@@ -82,6 +76,7 @@
       <div class="warn" id="warn" hidden></div>
       <div class="saving" id="saving"></div>
       <p class="assume">계산 기준: 부가가치세법 제46조·제61조·제63조·제69조, 같은 법 시행령 제109조·제111조(2026년 시행). 1년 전체를 한 업종으로 영업한 개인사업자 기준이며, 의제매입세액공제, 전자세금계산서 발급세액공제, 가산세는 반영하지 않았습니다.</p>
+      </div>
     </div>
   </section>
 
@@ -112,24 +107,32 @@
   </section>
 
 
-  <div class="wrap">
-    <p class="disclaimer sm">위 결과는 약식 계산 결과로 참고용입니다. 신고·납부 전에는 세무 전문가와 상담해 정확한 금액을 확인하세요.</p>
-    <div class="cta">
-      <h3>사업자등록 전에 세방과 과세유형부터 정하세요</h3>
-      <p>계산 결과를 들고 오시면 실제 신고 기준으로 다시 확인해 드립니다.</p>
-      <div class="row">
-        <a class="btn btn-primary" href="../index.html#consult">상담 예약하기</a>
-        <a class="btn btn-line" href="tel:032-813-6102">☎ 032-813-6102</a>
+  <div class="after"><p class="wrap">위 결과는 약식 계산 결과로 참고용입니다. 신고·납부 전에는 세무 전문가와 상담해 정확한 금액을 확인하세요.</p></div>
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <h2>사업자등록 전에 세방과 과세유형부터 정하세요</h2>
+        <p>계산 결과를 들고 오시면 실제 신고 기준으로 다시 확인해 드립니다.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-white" href="../index.html#consult">상담 예약하기</a>
+        <a class="btn btn-line" href="tel:032-813-6102">전화 032-813-6102</a>
       </div>
     </div>
-  </div>
+  </section>
 </main>
 
-<footer class="calc-foot sb-foot">
+<footer class="sb-foot">
   <div class="wrap">
-    <a class="f-logo" href="../index.html"><img src="../images/web/logo-h-white.png" width="1042" height="345" alt="SEBANG 세무법인 세방"></a><p class="f-slogan"><span class="dotted">세</span>금 문제 한<span class="dotted">방</span>에 해결!</p>
-    세무법인 세방 · 인천 남동구 인하로 545 인텍스빌딩 3층 311~313호 · TEL 032-813-6102 · FAX 032-813-6105 · sebangtax01@daum.net
+    <div class="f-top">
+      <div><a class="f-logo" href="../index.html"><img src="../images/web/logo-h.png" width="1042" height="345" alt="SEBANG 세무법인 세방"></a><p class="f-slogan"><span class="dotted">세</span>금 문제 한<span class="dotted">방</span>에 해결!</p></div>
+      <div class="f-links"><a href="../privacy.html"><b>개인정보처리방침</b></a><a href="https://blog.naver.com/sebangtax1" target="_blank" rel="noopener">블로그</a><a href="https://map.naver.com/p/entry/place/1077956070" target="_blank" rel="noopener">네이버 플레이스</a></div>
+    </div>
+    <p>세무법인 세방, 대표이사 이슬기, 사업자등록번호 <span class="nw">365-81-00793</span></p>
+    <p>인천 남동구 인하로 545 인텍스빌딩 3층 311~313호</p>
+    <p>전화 032-813-6102, 팩스 032-813-6105, sebangtax01@daum.net</p>
     <p class="fine">이 계산 결과는 참고용이며 실제 신고·고지 금액과 다를 수 있습니다.</p>
+    <p class="copy">© 세무법인 세방. All rights reserved.</p>
   </div>
 </footer>
 <script src="common.js"></script>

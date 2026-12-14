@@ -12,9 +12,9 @@
 
     { title: '세무 서비스', href: 'index.html#service', items: [
       { t: '개인사업자 기장', h: 'services/bookkeeping.html' },
-      { t: '법인 기장 · 법인세', h: 'services/corporate.html' },
-      { t: '양도 · 상속 · 증여', h: 'services/property.html' },
-      { t: '세무조사 · 사후검증', h: 'services/tax-audit.html' },
+      { t: '법인 기장·법인세', h: 'services/corporate.html' },
+      { t: '양도·상속·증여', h: 'services/property.html' },
+      { t: '세무조사·사후검증', h: 'services/tax-audit.html' },
       { t: '진행 절차', h: 'index.html#process' }
     ]},
 
@@ -48,9 +48,9 @@
       ${MENU.map(m => `<li><a href="${url(m.href)}"${/^https?:/.test(m.href) ? ' target="_blank" rel="noopener"' : ''}>${m.title}</a><div class="sub">${m.items.map(link).join('')}</div></li>`).join('')}
     </ul>
     <div class="hd-cta">
-      <a class="tel" href="tel:032-813-6102">☎ 032-813-6102</a>
-      <a class="btn b-main" href="${url('index.html#consult')}">상담 예약</a>
-      <a class="btn b-ghost" href="${url('index.html#inquiry')}">온라인 문의</a>
+      <a class="tel" href="tel:032-813-6102">032-813-6102</a>
+      <a class="btn btn-primary" href="${url('index.html#consult')}">상담 예약</a>
+      <a class="btn btn-ghost" href="${url('index.html#inquiry')}">온라인 문의</a>
       <button class="burger" type="button" aria-label="메뉴 열기"><span></span></button>
     </div>
   </div>
@@ -60,9 +60,9 @@
     <button class="close" type="button" aria-label="메뉴 닫기">✕</button>
     ${MENU.map(m => `<h4>${m.title}</h4>${m.items.map(link).join('')}`).join('')}
     <div class="d-cta">
-      <a href="${url('index.html#consult')}" style="background:#0f1f5c;color:#fff">상담 예약하기</a>
-      <a href="${url('index.html#inquiry')}" style="background:#fff;color:#0f1f5c;border:1px solid rgba(15,31,92,.35)">온라인 문의 남기기</a>
-      <a href="tel:032-813-6102" style="background:#f6f2ea;color:#0f1f5c">☎ 032-813-6102</a>
+      <a class="btn btn-primary" href="${url('index.html#consult')}">상담 예약하기</a>
+      <a class="btn btn-ghost" href="${url('index.html#inquiry')}">온라인 문의 남기기</a>
+      <a class="btn btn-ghost" href="tel:032-813-6102">전화 032-813-6102</a>
     </div>
   </div>
 </div>`;

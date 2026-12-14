@@ -99,7 +99,7 @@
     $('k-cost').textContent = won(r.cost) + '원';
 
     const T = r.cost || 1;
-    $('bar').innerHTML = [[r.net, '#c9cde3'], [r.empIns, 'var(--navy)'], [r.itax + r.ltax, 'var(--gray)'], [r.bossIns, 'var(--door)']]
+    $('bar').innerHTML = [[r.net, 'var(--c1)'], [r.empIns, 'var(--c2)'], [r.itax + r.ltax, 'var(--c3)'], [r.bossIns, 'var(--c4)']]
       .map(([v, c]) => `<i style="width:${(v / T * 100).toFixed(2)}%;background:${c}"></i>`).join('');
     $('bar').setAttribute('aria-label', `총 인건비 ${won(r.cost)}원: 실수령 ${won(r.net)}원, 직원 4대보험 ${won(r.empIns)}원, 세금 ${won(r.itax + r.ltax)}원, 사업주 4대보험 ${won(r.bossIns)}원`);
 
