@@ -169,6 +169,7 @@ section[style*="padding-top:0"],.office{scroll-margin-top:44px}
 .inq-form .btn{width:100%;min-height:58px;font-size:18px}
 .inq-form .btn:disabled{opacity:.6;cursor:wait}
 .inq-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.inq-ts:empty{display:none}.inq-ts{display:flex;justify-content:center}
 .inq-msg{text-align:center;font-size:16px}.inq-msg:empty{display:none}
 .inq-msg.ok{color:#17663a;font-weight:700}.inq-msg.err{color:#b3261e;font-weight:600}
 
@@ -580,6 +581,7 @@ section[style*="padding-top:0"],.office{scroll-margin-top:44px}
       <label>문의 내용<textarea name="message" rows="5" maxlength="2000" placeholder="예) 음식점 3년차인데 종합소득세가 너무 많이 나온 것 같아요."></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="agree"><input type="checkbox" name="agree" required> <span>상담 연락을 위한 <a href="privacy.html" target="_blank">개인정보 수집·이용</a>(성함·연락처·문의 내용, 문의일로부터 1년 보관)에 동의합니다.</span></label>
+      <div class="inq-ts" id="inq-ts"></div>
       <button class="btn btn-primary" type="submit">문의 남기기</button>
       <p class="inq-msg" id="inq-msg" role="status"></p>
     </form>
@@ -653,6 +655,8 @@ const LINKS = {
   bookFallback: "https://m.place.naver.com/place/1077956070/booking",
   // 오시는 길 지도: 네이버 클라우드 Maps의 Client ID (등록 방법: _setup/네이버지도_설정방법.md)
   // 비워 두거나 키가 맞지 않으면 사무실 사진이 대신 나옵니다
+  // 문의 스팸 막기: Cloudflare Turnstile 사이트 키(공개용). 비밀 키는 Apps Script 스크립트 속성에만 둡니다
+  turnstileKey: "0x4AAAAAAG5M3Jv_ezYVEIEC",  // Cloudflare 위젯 「sebangtax.com 문의 양식」 (2026-12-21)
   naverMapKey: "7gort95vu9",  // 앱 이름 sebang-homepage (2026-12-01 등록)
   office: [37.4431873, 126.7076498],  // 지도에 표시할 사무실 위치 (위도, 경도) — 네이버 주소 검색 「인하로 545」 결과
   place: "https://map.naver.com/p/entry/place/1077956070"  // 지도 버튼을 누르면 열리는 네이버 지도
@@ -663,6 +667,24 @@ const LINKS = {
 (function(){
   const f = document.getElementById('inq-form'), msg = document.getElementById('inq-msg');
   const say = (t, ok) => { msg.textContent = t; msg.className = 'inq-msg ' + (ok ? 'ok' : 'err'); };
+  const CALL = '032-813-6102';
+  let tsId = null;
+  // 사람 확인(Cloudflare Turnstile): 문의 칸 가까이 왔을 때만 불러옴. 대부분 손님에겐 아무것도 안 보임
+  if (LINKS.turnstileKey) {
+    const load = () => {
+      if (window.turnstile || document.getElementById('ts-api')) return;
+      window.onTsLoad = () => { tsId = turnstile.render('#inq-ts', { sitekey: LINKS.turnstileKey, language: 'ko', appearance: 'interaction-only' }); };
+      const sc = document.createElement('script');
+      sc.id = 'ts-api'; sc.async = true;
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTsLoad';
+      document.head.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+      io.observe(f);
+    } else load();
+    f.addEventListener('focusin', load, { once: true });
+  }
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));
@@ -671,14 +693,20 @@ const LINKS = {
     if ((d.phone.match(/\d/g) || []).length < 9) return say('연락받으실 전화번호를 정확히 적어주세요.');
     if (!d.topic) return say('문의 분야를 골라주세요.');
     if (!f.agree.checked) return say('개인정보 수집·이용에 동의해 주셔야 연락드릴 수 있어요.');
-    if (!LINKS.inquiry) return say('온라인 문의 연결을 준비 중입니다. 032-813-6102로 전화 주세요.');
+    if (!LINKS.inquiry) return say('온라인 문의 연결을 준비 중입니다. ' + CALL + '로 전화 주세요.');
     const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = '보내는 중…';
     try {
-      await fetch(LINKS.inquiry, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ ...d, page: location.href }) });
-      f.reset(); say('문의가 접수되었습니다. 확인하는 대로 연락드릴게요.', true);
+      const res = await fetch(LINKS.inquiry, { method: 'POST', body: new URLSearchParams({ ...d, t: Math.round(performance.now()), page: location.href }) });
+      const r = await res.json();
+      if (r.ok) { f.reset(); say('문의가 접수되었습니다. 확인하는 대로 연락드릴게요.', true); }
+      else if (r.reason === 'held') { f.reset(); say('문의는 받았지만 자동 확인에 걸려 연락이 늦어질 수 있어요. 급하시면 ' + CALL + '로 전화 주세요.'); }
+      else say('보내지 못했습니다. 입력한 내용을 확인하시거나 ' + CALL + '로 전화 주세요.');
     } catch (err) {
-      say('보내지 못했습니다. 잠시 후 다시 시도하시거나 032-813-6102로 전화 주세요.');
-    } finally { btn.disabled = false; btn.textContent = '문의 남기기'; }
+      say('접수 여부를 확인하지 못했습니다. 번거로우시겠지만 ' + CALL + '로 전화 주세요.');
+    } finally {
+      btn.disabled = false; btn.textContent = '문의 남기기';
+      if (tsId !== null && window.turnstile) turnstile.reset(tsId);
+    }
   });
 })();
 document.querySelectorAll('[data-book]').forEach(el => {
