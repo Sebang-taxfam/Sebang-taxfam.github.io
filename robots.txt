@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sebangtax.com/sitemap.xml
+Sitemap: https://sebangtax.com/story/sitemap.xml

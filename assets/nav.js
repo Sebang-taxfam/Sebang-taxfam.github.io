@@ -27,7 +27,8 @@
       { t: '업무용 승용차 비용처리 계산기', h: 'calc/car.html', n: 1 }
     ]},
 
-    { title: '세금 이야기', href: 'https://blog.naver.com/sebangtax1/224134919816', items: [
+    { title: '세금 이야기', href: 'story/', items: [
+      { t: '세금 이야기 글', h: 'story/', n: 1 },
       { t: '세방 네이버 블로그', h: 'https://blog.naver.com/sebangtax1/224134919816', ext: 1 },
       { t: '궁금한 이야기', h: 'index.html#faq' }
     ]}
