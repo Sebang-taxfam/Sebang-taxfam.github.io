@@ -36,3 +36,12 @@
 @media(max-width:960px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.lead-post .pic{order:-1}}
 @media(max-width:640px){.posts{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}.posts a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}.posts a div{grid-column:auto;grid-row:auto}.posts .meta{margin:0 0 4px;font-size:15px}.posts h3{font-size:18px}.posts h3+p{display:none}
 .next{grid-template-columns:minmax(0,1fr);gap:16px}.next a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}.next b{margin:0}}
+
+/* 글 하단 세무사 소개와 문의 (assets/story-team.js) */
+.ask-team{padding:0 0 110px}.ask-in{border-top:3px solid var(--navy);padding-top:44px}
+.ask-head{display:flex;justify-content:space-between;align-items:end;gap:28px 60px;flex-wrap:wrap}.ask-head>div:first-child{flex:1 1 460px}.ask-head h2{font-size:clamp(28px,2.9vw,40px)}
+.ask-people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px;margin-top:40px}
+.ask-people img{width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:top center;border-radius:4px;background:#eee}
+.ask-people b{display:block;margin-top:14px;font-size:20px;line-height:1.4;color:var(--ink)}.ask-people span{display:block;font-size:15px;line-height:1.5}.ask-people p{margin-top:4px;font-size:15px;line-height:1.5;font-weight:700;color:var(--navy)}
+@media(max-width:960px){.ask-people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.ask-team{padding-bottom:72px}.ask-in{padding-top:32px}.ask-head .btns,.ask-head .btn{width:100%}.ask-people{gap:24px 10px;margin-top:32px}.ask-people b{font-size:17px;margin-top:10px}.ask-people span,.ask-people p{font-size:14px;letter-spacing:-.02em}}

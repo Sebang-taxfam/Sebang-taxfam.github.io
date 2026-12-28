@@ -73,4 +73,9 @@
   document.querySelector('.burger').addEventListener('click', () => toggle(true));
   drawer.querySelector('.close').addEventListener('click', () => toggle(false));
   drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('a')) toggle(false); });
+
+  // 세금 이야기 글 하단의 세무사 소개·문의
+  if (/\/story\/[^/]+$/.test(location.pathname)) document.addEventListener('DOMContentLoaded', () => {
+    const s = document.createElement('script'); s.src = url('assets/story-team.js?v=1'); document.body.append(s);
+  });
 })();
