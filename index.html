@@ -43,10 +43,9 @@
 .dot.on{background:#fff}
 .price li{border-top:1px solid var(--line-on-navy)}
 .price li:last-child{border-bottom:1px solid var(--line-on-navy)}
-.price a{display:grid;grid-template-columns:300px minmax(0,1fr) 130px 132px;grid-template-areas:"name desc won go";align-items:center;gap:4px 28px;padding:22px 0}
+.price a{display:grid;grid-template-columns:300px minmax(0,1fr) 132px;grid-template-areas:"name desc go";align-items:center;gap:4px 28px;padding:22px 0}
 .price b{grid-area:name;font-size:22px;font-weight:700;letter-spacing:-.02em}
 .price .desc{grid-area:desc;color:var(--on-navy)}
-.price .won{grid-area:won;text-align:right;font-weight:700;font-size:18px;white-space:nowrap}
 .price .go{grid-area:go;justify-self:end;background:#fff;color:var(--navy);border-radius:var(--r);padding:9px 18px;font-size:16px;font-weight:700;white-space:nowrap}
 .price a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .price a:hover .go{background:#dfe6f8}
@@ -122,11 +121,6 @@
 .rv-rest .rv{break-inside:avoid;margin-bottom:40px}
 .rv-rest p{color:var(--ink)}
 
-/* 비용 안내 표 (자주 묻는 이야기 안) */
-.fee dl{display:grid;grid-template-columns:1fr auto;margin:0 0 20px;background:var(--tint);padding:8px 24px;border-radius:var(--r)}
-.fee dt,.fee dd{padding:11px 0;border-bottom:1px solid var(--line)}
-.fee dd{font-weight:700;color:var(--navy);text-align:right}
-.fee dt:last-of-type,.fee dd:last-of-type{border:0}
 
 /* 사무실 */
 .office{padding-top:0}
@@ -195,7 +189,7 @@ section[style*="padding-top:0"],.office{scroll-margin-top:44px}
 
 @media (max-width:1410px){.hero-grid{padding-left:92px}}
 @media (max-width:1180px){
-  .price a{grid-template-columns:220px minmax(0,1fr) 120px 128px;gap:4px 20px}
+  .price a{grid-template-columns:220px minmax(0,1fr) 128px;gap:4px 20px}
   .brand .wrap{gap:40px 56px}.cases{gap:56px 48px}
 }
 @media (max-width:960px){
@@ -204,7 +198,7 @@ section[style*="padding-top:0"],.office{scroll-margin-top:44px}
   .hero img{-webkit-mask-image:none;mask-image:none}
   .people{grid-template-columns:1fr 1fr}.mark svg{max-width:300px}
   .keys{grid-template-columns:1fr 1fr}
-  .price a{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name won" "desc go"}
+  .price a{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name go" "desc go"}
   .blog{padding-bottom:88px}
   .map{min-height:380px}
   .float{display:none}
@@ -233,7 +227,6 @@ section[style*="padding-top:0"],.office{scroll-margin-top:44px}
   .blog .st b{font-size:18px}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px}
   .gallery figure:first-child{grid-row:auto;grid-column:1/-1}
-  .fee dl{padding:6px 18px}
   .map{min-height:320px}
   .info dl > div{grid-template-columns:84px minmax(0,1fr)}
   .inq-form{padding:26px 20px;margin:0 -4px}
@@ -252,7 +245,7 @@ section[style*="padding-top:0"],.office{scroll-margin-top:44px}
   <div class="hero-grid">
     <div class="hero-copy">
       <h1><span>세무사가 직접 보고,</span><span>직접 설명드립니다.</span></h1>
-      <p>세무사 6명이 기장·신고부터 세무조사, <span class="nw">양도·상속·증여까지</span> 함께 봅니다. 사업자 절세 진단은 무료이고, 수수료는 맡기시기 전에 먼저 알려드립니다.</p>
+      <p>세무사 6명이 기장·신고부터 세무조사, <span class="nw">양도·상속·증여까지</span> 함께 봅니다. 사업자 절세 진단은 무료입니다.</p>
       <div class="btns">
         <a class="btn btn-primary" href="#consult">상담 예약하기</a>
         <a class="btn btn-ghost" href="#inquiry">온라인 문의 남기기</a>
@@ -270,9 +263,9 @@ section[style*="padding-top:0"],.office{scroll-margin-top:44px}
       <p class="cs-open"><span class="dot" id="open-dot"></span><span id="open-text">상담시간을 확인하는 중…</span></p>
     </div>
     <ul class="price">
-      <li><a data-book="gijang" href="#" target="_blank" rel="noopener"><b>무료 절세 진단</b><span class="desc">재무제표·종합소득세·법인세 절세 컨설팅</span><span class="won">무료</span><span class="go">네이버 예약</span></a></li>
-      <li><a data-book="property" href="#" target="_blank" rel="noopener"><b>재산세 상담</b><span class="desc">양도·상속·증여</span><span class="won">30분 10만원</span><span class="go">네이버 예약</span></a></li>
-      <li><a data-book="audit" href="#" target="_blank" rel="noopener"><b>세무조사 상담</b><span class="desc">세무조사·사후검증·해명자료</span><span class="won">30분 10만원</span><span class="go">네이버 예약</span></a></li>
+      <li><a data-book="gijang" href="#" target="_blank" rel="noopener"><b>무료 절세 진단</b><span class="desc">재무제표·종합소득세·법인세 절세 컨설팅</span><span class="go">네이버 예약</span></a></li>
+      <li><a data-book="property" href="#" target="_blank" rel="noopener"><b>재산세 상담</b><span class="desc">양도·상속·증여</span><span class="go">네이버 예약</span></a></li>
+      <li><a data-book="audit" href="#" target="_blank" rel="noopener"><b>세무조사 상담</b><span class="desc">세무조사·사후검증·해명자료</span><span class="go">네이버 예약</span></a></li>
     </ul>
     <div class="cs-foot">
       <span>예약이 어려우시면</span>
@@ -505,21 +498,10 @@ fetch('story/posts.json').then(function(r){return r.ok?r.json():{posts:[]}}).the
   <div class="wrap split">
     <div><h2>상담실에서<br>가장 많이 나온 이야기</h2></div>
     <div class="faq-list">
-      <details><summary>상담만 받아도 비용이 드나요?</summary><p>사업자분이라면 <b>재무제표와 종합소득세·법인세 절세 진단을 무료</b>로 해드립니다. 양도·증여·상속·세무조사 상담은 30분마다 10만원이며, 저희와 신고나 조사 대응을 진행하시면 상담료는 전체 수수료에서 빼 드립니다.</p></details>
       <details><summary>세무사를 변경하는 건 번거롭지 않을까요?</summary><p>생각보다 간단합니다. 필요한 자료를 저희가 정리해 알려드리고, 장부가 끊기지 않도록 이어받습니다.</p></details>
       <details><summary>꼭 사무실에 방문해야 하나요?</summary><p>아닙니다. 전화나 홈페이지 온라인 문의로도 상담을 시작할 수 있습니다. 방문을 원하시면 네이버 예약으로 시간을 잡아 주세요.</p></details>
       <details><summary>주차가 되나요?</summary><p>네. 사무실이 있는 인텍스빌딩(인천 남동구 인하로 545) 지하주차장을 무료로 이용하실 수 있습니다.</p></details>
       <details><summary>상담 시간은 어떻게 되나요?</summary><p>평일 09:00~18:00 (8월~12월은 09:00~17:00), 점심시간 12:30~13:30입니다. 토·일요일은 쉽니다.</p></details>
-      <details><summary>비용은 어떤 기준으로 정해지나요?</summary><div class="fee">
-        <dl>
-          <dt>기장 (개인·법인)</dt><dd>상담 후 안내</dd>
-          <dt>양도소득세 신고</dt><dd>30만원 + α</dd>
-          <dt>증여세 신고</dt><dd>50만원 + α</dd>
-          <dt>상속세 신고</dt><dd>300만원 + α</dd>
-          <dt>세무조사 대응</dt><dd>상담 후 결정</dd>
-        </dl>
-        <p>기장료는 업종과 매출 규모, 거래량에 따라 달라져 미리 정해 두지 않았습니다. 무료 절세 진단에서 자료를 함께 보고, 맡기시기 전에 정확한 금액을 먼저 안내해 드립니다. 재산 관련 신고는 재산 규모와 쟁점에 따라 달라지고, 세무조사는 사안마다 범위가 크게 달라 상담 후에 수수료를 정합니다. 양도·증여·상속·세무조사 상담료(30분마다 10만원)는 저희와 진행하시면 전체 수수료에서 빼 드립니다.</p>
-      </div></details>
     </div>
   </div>
 </section>
@@ -573,7 +555,7 @@ fetch('story/posts.json').then(function(r){return r.ok?r.json():{posts:[]}}).the
       <p class="lead">상황을 짧게 적어주시면 확인하는 대로 담당 세무사가 전화드립니다. 계약하지 않으셔도 괜찮습니다.</p>
       <ul class="inq-points">
         <li><b>무료 절세 진단</b>재무제표·종합소득세·법인세를 보고 줄일 수 있는 세금을 찾아드립니다.</li>
-        <li><b>양도·증여·상속·세무조사</b>상담료 30분 10만원, 저희와 진행하시면 수수료에서 빼 드립니다.</li>
+        <li><b>양도·증여·상속·세무조사</b>신고나 조사 대응이 필요한 상황을 함께 살펴봅니다.</li>
         <li><b>급하시면 전화</b><a href="tel:032-813-6102">032-813-6102</a>, 평일 09:00~18:00 (8~12월 17:00)</li>
       </ul>
     </div>
