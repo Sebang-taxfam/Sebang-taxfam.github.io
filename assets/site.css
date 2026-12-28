@@ -119,7 +119,8 @@ p{text-wrap:pretty}
 .sb-foot .f-logo{display:inline-block;margin-bottom:20px}
 .sb-foot .f-logo img{height:52px;width:auto}
 .sb-foot .f-slogan{color:var(--ink);font-size:17px;font-weight:700}
-.sb-foot .f-links{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:600;color:var(--ink)}
+.sb-foot .f-links{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--ink)}
+.sb-foot .f-links a,.sb-foot .f-links b{font-weight:900}
 .sb-foot .f-links a:hover{text-decoration:underline;text-underline-offset:4px}
 .sb-foot .copy{margin-top:8px}
 .dotted{text-emphasis:filled dot;text-emphasis-position:over right;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:over}

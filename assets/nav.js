@@ -77,7 +77,7 @@
   // 맨 아래 링크 줄에 「세금 이야기」 관리자 로그인 (허락한 메일만 들어갈 수 있음)
   document.addEventListener('DOMContentLoaded', () => {
     const f = document.querySelector('.sb-foot .f-links');
-    if (f) f.insertAdjacentHTML('beforeend', '<a href="https://sebang-story-admin.taxfam01.workers.dev/" target="_blank" rel="noopener nofollow">관리자 로그인</a>');
+    if (f) f.insertAdjacentHTML('beforeend', '<a href="https://sebang-story-admin.taxfam01.workers.dev/" target="_blank" rel="noopener nofollow">로그인</a>');
   });
 
   // 세금 이야기 글 하단의 세무사 소개·문의
